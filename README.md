@@ -23,6 +23,7 @@ Intelligent Monitoring System for Urban Low-Power Illegal FM Radio Stations
 - `main` 永远保持能编译、能跑，不要直接在 main 上改代码。
 - 每做一件事开一个分支，命名如 `feature/led`、`feature/uart`、`fix/adc-bug`。
 - 通过 Pull Request 合回 main，至少一位组员 Approve 后再合并。
+- 私有仓库 + 免费版用不了分支保护，系统不会拦截直接推 main 的操作，这一条全靠三个人自觉。
 - 编译产物（`Objects/`、`Listings/`、`*.hex` 等）不提交，已写进 `.gitignore`。
 - `.ioc` 和 `.uvprojx` 同一时间只由一个人改，改之前先在群里说一声。
 
