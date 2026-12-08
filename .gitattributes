@@ -1,0 +1,13 @@
+# 默认按文本处理，仓库内统一用 LF
+* text=auto
+
+# Keil 工程文件在 Windows 上保持 CRLF
+*.uvprojx text eol=crlf
+*.uvoptx text eol=crlf
+*.ioc text eol=crlf
+
+# 编译产物按二进制处理，避免换行转换破坏文件
+*.o binary
+*.axf binary
+*.bin binary
+*.crf binary

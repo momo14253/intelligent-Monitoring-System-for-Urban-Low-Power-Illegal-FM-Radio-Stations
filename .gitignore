@@ -1,0 +1,26 @@
+# Keil MDK 编译输出
+Objects/
+Listings/
+Output/
+*.o
+*.d
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.crf
+*.build_log.htm
+*.dep
+*.scvd
+
+# Keil 个人调试配置（注释必须单独占一行）
+*.uvguix.*
+*.uvoptx
+
+# 通用
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
