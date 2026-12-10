@@ -2,6 +2,7 @@
 Objects/
 Listings/
 Output/
+DebugConfig/
 *.o
 *.d
 *.axf
@@ -10,13 +11,26 @@ Output/
 *.map
 *.lst
 *.crf
+*.lnp
 *.build_log.htm
 *.dep
+*.bak
 *.scvd
 
 # Keil 个人调试配置（注释必须单独占一行）
 *.uvguix.*
 *.uvoptx
+
+# CubeMX 个人界面配置
+*.ioc.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# 运行数据与日志
+data/*.csv
+*.log
 
 # 通用
 .vscode/
