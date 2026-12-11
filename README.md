@@ -31,13 +31,30 @@ Intelligent Monitoring System for Urban Low-Power Illegal FM Radio Stations
 
 | 目录 | 内容 |
 | --- | --- |
-| `Core/` | 启动代码与 `main.c`；CubeMX 生成的部分不要手改 |
+| `Core/` | 启动代码与 `main.c`；CubeMX 生成的部分不要手改（只在自己的 `USER CODE` 区写） |
 | `Drivers/` | HAL 库与 CMSIS |
-| `App/` | 各人自己写的模块，例如 `led.c`、`uart.c` |
-| `Doc/` | 文档 |
+| `Middlewares/` | FreeRTOS 源码 |
+| `App/` | 各人自己写的模块（`app_main.c`、`bsp_pwm.c`、`bsp_wdg.c` 以及后续 `drv_fm.c`、`app_scan.c`…） |
+| `MDK-ARM/` | Keil 工程 `FM_Monitor.uvprojx`、启动文件 |
+| `docs/` | 分工、通信协议、硬件接线表、CubeMX 工程说明 |
+
+## 当前进度（CubeMX 工程已生成，可编译）
+
+- 芯片 STM32F103C8T6 / Keil MDK / FreeRTOS（CMSIS-RTOS V1）
+- 已生成：时钟 72 MHz、I2C1（RDA5807M/TEA5767）、I2C2（OLED）、SPI1（SD 卡）、USART1（ESP8266）
+- `App/` 手写补齐：TIM3_CH3 PWM（PB0 蜂鸣器）、IWDG 看门狗（约 4.1 s）、TaskStore / TaskComm / TaskUI 三个任务
+- Keil 编译：**0 Error / 0 Warning**（Code=10768, ZI-data=15168）
+- 工程生成方式与“重新生成后要补的三步”见 [`docs/04-CubeMX工程说明.md`](docs/04-CubeMX工程说明.md)
+
+### 第一次拿到代码就能跑
+1. 双击 `MDK-ARM/FM_Monitor.uvprojx`；
+2. `F7` 编译（应为 0 Error）；
+3. ST-Link 下载（SWD：PA13/PA14）；串口 USART1 = 115200 8N1。
 
 ## 模块分工（待填写）
 
 | 模块 | 负责人 |
 | --- | --- |
-| 待定 | 待定 |
+| 调谐驱动 / 硬件 | 待定 |
+| RTOS 任务 / 判台算法 | 待定 |
+| 通信 / 上位机 | 待定 |

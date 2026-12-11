@@ -38,3 +38,6 @@ data/*.csv
 *.swp
 Thumbs.db
 Desktop.ini
+
+# 本地编译日志
+build.log
