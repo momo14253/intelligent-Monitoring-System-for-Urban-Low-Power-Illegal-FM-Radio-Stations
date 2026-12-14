@@ -9,7 +9,7 @@
 IWDG_HandleTypeDef hiwdg;
 
 /**
-  * @brief  初始化 IWDG：LSI 40 kHz / 64 = 625 Hz，重装 4095 -> 约 4.1 s 超时
+  * @brief  初始化 IWDG：LSI 40 kHz / 64 = 625 Hz，重装 4095（4096 个计数）-> 约 6.5 s 超时
   */
 void BSP_WDG_Init(void)
 {

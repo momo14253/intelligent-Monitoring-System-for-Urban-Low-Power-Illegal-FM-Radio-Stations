@@ -24,6 +24,7 @@
 #include "task.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "cmsis_os.h"      /* osSystickHandler()：FreeRTOS 的 tick 入口 */
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -159,6 +160,12 @@ void DebugMon_Handler(void)
 void SysTick_Handler(void)
 {
   /* USER CODE BEGIN SysTick_IRQn 0 */
+  /* CubeMX headless 生成时把这个函数体留空了，HAL 的 uwTick 和 FreeRTOS 的 tick 都不会走。
+   * 这里补上：HAL_IncTick() 给 HAL_Delay/超时用，osSystickHandler() 给 FreeRTOS 用。
+   * 注意：以后用 CubeMX 重新生成时，如果它自己在函数体里生成了 HAL_IncTick()，
+   *       要把这里重复的那一句删掉，避免 1 ms tick 变成 0.5 ms。 */
+  HAL_IncTick();
+  osSystickHandler();
 
   /* USER CODE END SysTick_IRQn 0 */
   /* USER CODE BEGIN SysTick_IRQn 1 */
