@@ -23,16 +23,7 @@ Intelligent Monitoring System for Urban Low-Power Illegal FM Radio Stations
    探测不到硬件且 `APP_FM_ALLOW_SIM=1` 时自动退到模拟源，第 3 轮起会在 98.5 MHz 注入一个带 +40 kHz 频偏的“黑台”，用来演示报警、入库、上报全流程。
    真模块接上后不用改代码，重新上电自动切换。
 
-## 协作规则
 
-完整说明见《STM32 项目 Git 协作指南（GitHub 版）》。要点：
-
-- `main` 永远保持能编译、能跑，不要直接在 main 上改代码。
-- 每做一件事开一个分支，命名如 `feature/led`、`feature/uart`、`fix/adc-bug`。
-- 通过 Pull Request 合回 main，至少一位组员 Approve 后再合并。
-- 私有仓库 + 免费版用不了分支保护，系统不会拦截直接推 main 的操作，这一条全靠三个人自觉。
-- 编译产物（`Objects/`、`Listings/`、`*.hex` 等）不提交，已写进 `.gitignore`。
-- `.ioc` 和 `.uvprojx` 同一时间只由一个人改，改之前先在群里说一声。
 
 ## 目录约定
 
