@@ -25,7 +25,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "app_scan.h"
+#include "app_detect.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -72,6 +73,15 @@ __weak void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTask
    /* Run time stack overflow checking is performed if
    configCHECK_FOR_STACK_OVERFLOW is defined to 1 or 2. This hook function is
    called if a stack overflow is detected. */
+  /* USER CODE BEGIN StackOverflow */
+  (void)xTask;
+  (void)pcTaskName;
+  /* 不喂狗，等 IWDG 复位；同时关中断避免继续跑飞 */
+  __disable_irq();
+  for(;;)
+  {
+  }
+  /* USER CODE END StackOverflow */
 }
 /* USER CODE END 4 */
 
@@ -139,11 +149,8 @@ void MX_FREERTOS_Init(void) {
 void StartTaskScan(void const * argument)
 {
   /* USER CODE BEGIN StartTaskScan */
-  /* Infinite loop */
-  for(;;)
-  {
-    osDelay(1);
-  }
+  /* 业务逻辑在 App/app_scan.c，这里只做转调 */
+  App_ScanTask((void *)argument);
   /* USER CODE END StartTaskScan */
 }
 
@@ -157,11 +164,8 @@ void StartTaskScan(void const * argument)
 void StartTaskDetect(void const * argument)
 {
   /* USER CODE BEGIN StartTaskDetect */
-  /* Infinite loop */
-  for(;;)
-  {
-    osDelay(1);
-  }
+  /* 业务逻辑在 App/app_detect.c，这里只做转调 */
+  App_DetectTask((void *)argument);
   /* USER CODE END StartTaskDetect */
 }
 

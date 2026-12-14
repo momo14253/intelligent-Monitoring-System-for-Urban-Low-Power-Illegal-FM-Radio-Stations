@@ -41,3 +41,7 @@ Desktop.ini
 
 # 本地编译日志
 build.log
+
+# 主机端自测产物（tools/ 下两个自测程序的编译输出）
+detect_selftest.exe
+esp_line_selftest.exe

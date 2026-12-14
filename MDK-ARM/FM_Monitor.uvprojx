@@ -11,7 +11,7 @@
         <TargetCommonOption>
           <Device>STM32F103C8</Device>
           <Vendor>STMicroelectronics</Vendor>
-          <Cpu>IRAM(0x20000000-0x20004FFF) IROM(0x8000000-0x800FFFF) CLOCK(8000000) CPUTYPE("Cortex-M3")</Cpu>
+          <Cpu>IRAM(0x20000000-0x20004FFF) IROM(0x8000000-0x800F7FF) CLOCK(8000000) CPUTYPE("Cortex-M3")</Cpu>
           <FlashUtilSpec />
           <StartupFile />
           <FlashDriverDll />
@@ -359,7 +359,7 @@
               <MiscControls />
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine />
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/STM32F1xx_HAL_Driver/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\App</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/STM32F1xx_HAL_Driver/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\App;..\Middlewares\Third_Party\FatFs\src</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -374,7 +374,7 @@
               <MiscControls />
               <Define />
               <Undefine />
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/STM32F1xx_HAL_Driver/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\App</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/STM32F1xx_HAL_Driver/Inc;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\App;..\Middlewares\Third_Party\FatFs\src</IncludePath>
             </VariousControls>
           </Aads>
           <LDads>
@@ -604,6 +604,61 @@
               <FilePath>..\App\app_main.c</FilePath>
             </File>
             <File>
+              <FileName>app_ipc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_ipc.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_fmt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_fmt.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_time.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_time.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_log.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_log.c</FilePath>
+            </File>
+            <File>
+              <FileName>detect_core.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\detect_core.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_fm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\drv_fm.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_oled.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\drv_oled.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_sd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\drv_sd.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_esp8266.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\drv_esp8266.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_console.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\bsp_console.c</FilePath>
+            </File>
+            <File>
               <FileName>bsp_pwm.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\App\bsp_pwm.c</FilePath>
@@ -612,6 +667,41 @@
               <FileName>bsp_wdg.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\App\bsp_wdg.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_scan.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_scan.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_detect.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_detect.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_store.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_store.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_comm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_comm.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_ui.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\app_ui.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Middlewares/FatFs</GroupName>
+          <Files>
+            <File>
+              <FileName>ff.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Middlewares\Third_Party\FatFs\src\ff.c</FilePath>
             </File>
           </Files>
         </Group>

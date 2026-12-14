@@ -45,6 +45,9 @@
 
 /* USER CODE BEGIN Includes */
 /* Section where include file can be added */
+#include <stdint.h>
+void     app_runtime_counter_init(void);
+uint32_t app_runtime_counter_get(void);
 /* USER CODE END Includes */
 
 /* Ensure definitions are only used by the compiler, and not by the assembler. */
@@ -65,7 +68,7 @@
 #define configTICK_RATE_HZ                       ((TickType_t)1000)
 #define configMAX_PRIORITIES                     ( 7 )
 #define configMINIMAL_STACK_SIZE                 ((uint16_t)128)
-#define configTOTAL_HEAP_SIZE                    ((size_t)12288)
+#define configTOTAL_HEAP_SIZE                    ((size_t)10240)
 #define configMAX_TASK_NAME_LEN                  ( 16 )
 #define configUSE_16_BIT_TICKS                   0
 #define configUSE_MUTEXES                        1
@@ -136,6 +139,14 @@ standard names. */
 
 /* USER CODE BEGIN Defines */
 /* Section where parameter definitions can be added (for instance, to override default ones in FreeRTOS.h) */
+/* 任务列表 / CPU 占用 / 栈余量统计（UI 任务用） */
+#define configUSE_TRACE_FACILITY                  1
+#define INCLUDE_xTaskGetIdleTaskHandle            1
+#define INCLUDE_uxTaskGetStackHighWaterMark       1
+/* 运行时间统计用 DWT 周期计数器（实现见 App/app_main.c） */
+#define configGENERATE_RUN_TIME_STATS             1
+#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS()  app_runtime_counter_init()
+#define portGET_RUN_TIME_COUNTER_VALUE()          app_runtime_counter_get()
 /* USER CODE END Defines */
 
 #endif /* FREERTOS_CONFIG_H */
