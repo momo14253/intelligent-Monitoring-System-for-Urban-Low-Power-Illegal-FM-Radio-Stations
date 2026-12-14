@@ -2,7 +2,7 @@
 
 Intelligent Monitoring System for Urban Low-Power Illegal FM Radio Stations
 
-三人小组协作的 STM32 项目，使用 Keil MDK 开发。
+个人独立完成的 STM32 项目，使用 Keil MDK 开发。
 固件按《题目C 实施方案》把四条验收要求全部实现：自动轮扫 + 记录电平、内部 Flash 白名单/基线、ESP8266 上报与收命令、FreeRTOS 多任务。
 
 ## 快速开始
@@ -23,16 +23,14 @@ Intelligent Monitoring System for Urban Low-Power Illegal FM Radio Stations
    探测不到硬件且 `APP_FM_ALLOW_SIM=1` 时自动退到模拟源，第 3 轮起会在 98.5 MHz 注入一个带 +40 kHz 频偏的“黑台”，用来演示报警、入库、上报全流程。
    真模块接上后不用改代码，重新上电自动切换。
 
-## 协作规则
+## 提交约定
 
-完整说明见《STM32 项目 Git 协作指南（GitHub 版）》。要点：
+本项目由一人独立开发，仓库里只有一位贡献者。要点：
 
 - `main` 永远保持能编译、能跑，不要直接在 main 上改代码。
-- 每做一件事开一个分支，命名如 `feature/led`、`feature/uart`、`fix/adc-bug`。
-- 通过 Pull Request 合回 main，至少一位组员 Approve 后再合并。
-- 私有仓库 + 免费版用不了分支保护，系统不会拦截直接推 main 的操作，这一条全靠三个人自觉。
+- 每做一件事开一个分支，命名如 `feature/led`、`feature/uart`、`fix/adc-bug`，完成后开 PR 合回 main。
+- `main` 上有保护规则：合并 PR 需要至少 1 个 Approve。GitHub 不允许作者 Approve 自己的 PR，单人开发时在 PR 页面勾 **Merge without waiting for requirements to be met (bypass rules)** 直接合并，或到仓库 Settings → Rules 里把这条要求去掉。
 - 编译产物（`Objects/`、`Listings/`、`*.hex` 等）不提交，已写进 `.gitignore`。
-- `.ioc` 和 `.uvprojx` 同一时间只由一个人改，改之前先在群里说一声。
 
 ## 目录约定
 
@@ -167,11 +165,3 @@ ESP8266 的下行数据是 `+IPD,<len>:<载荷>`，头以 `:` 结尾、后面紧
   - CubeMX 用 `osPriorityNormal` 建的 TaskDetect 实际是 FreeRTOS 优先级 23，会压住扫描任务；现在两个任务都在 `App_Init()` 里显式设优先级。
   - 其余：SD 初始化时钟顺序与片选初值、CMD8 把 0xFF 当旧卡、ACMD41 超时、ESP 读行续读与溢出计数、队列深度、ROUND_END 阻塞发送、写 Flash 期间串口保护、软件时钟按实际 tick 累加、`AT+CWJAP` 缓冲、`set_whitelist` 超长明确回 `ok=false` 等。
 - 主机端自测：判台算法 + JSON 43 项、ESP8266 行解析 23 项，全部通过。
-
-## 模块分工（待填写）
-
-| 模块 | 负责人 |
-| --- | --- |
-| 调谐驱动 / 硬件 | 待定 |
-| RTOS 任务 / 判台算法 | 待定 |
-| 通信 / 上位机 | 待定 |
