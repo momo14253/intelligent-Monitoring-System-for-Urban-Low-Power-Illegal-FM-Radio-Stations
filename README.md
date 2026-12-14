@@ -2,8 +2,8 @@
 
 Intelligent Monitoring System for Urban Low-Power Illegal FM Radio Stations
 
-三人小组协作的 STM32 项目，使用 Keil MDK 开发。
-固件按《题目C 实施方案》把四条验收要求全部实现：自动轮扫 + 记录电平、内部 Flash 白名单/基线、ESP8266 上报与收命令、FreeRTOS 多任务。
+使用 Keil MDK 开发。
+自动轮扫 + 记录电平、内部 Flash 白名单/基线、ESP8266 上报与收命令、FreeRTOS 多任务。
 
 ## 快速开始
 
@@ -168,10 +168,4 @@ ESP8266 的下行数据是 `+IPD,<len>:<载荷>`，头以 `:` 结尾、后面紧
   - 其余：SD 初始化时钟顺序与片选初值、CMD8 把 0xFF 当旧卡、ACMD41 超时、ESP 读行续读与溢出计数、队列深度、ROUND_END 阻塞发送、写 Flash 期间串口保护、软件时钟按实际 tick 累加、`AT+CWJAP` 缓冲、`set_whitelist` 超长明确回 `ok=false` 等。
 - 主机端自测：判台算法 + JSON 43 项、ESP8266 行解析 23 项，全部通过。
 
-## 模块分工（待填写）
 
-| 模块 | 负责人 |
-| --- | --- |
-| 调谐驱动 / 硬件 | 待定 |
-| RTOS 任务 / 判台算法 | 待定 |
-| 通信 / 上位机 | 待定 |
